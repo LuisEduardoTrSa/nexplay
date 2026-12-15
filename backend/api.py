@@ -1,4 +1,3 @@
-"""API REST do NexPlay: expõe o catálogo, as avaliações e o motor de recomendação."""
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -84,7 +83,6 @@ def avaliar_jogo(usuario_id: int, avaliacao: NovaAvaliacao):
     with conexao() as conn:
         exigir_usuario(conn, usuario_id)
         titulo = buscar_titulo(conn, avaliacao.jogo_id)
-        # Uma avaliação por jogo: avaliar de novo substitui a nota anterior.
         conn.execute(
             "DELETE FROM historico_avaliacoes WHERE usuario_id = ? AND jogo_id = ?",
             (usuario_id, avaliacao.jogo_id),
@@ -121,12 +119,10 @@ def recomendar(
     try:
         recomendacoes = engine.gerar_recomendacoes(usuario_id, limite=limite, genero_filtro=genero)
     except Exception as erro:
-        # O motor sinaliza o limite de requisições por hora com uma Exception genérica.
         if "Limite de" in str(erro):
             raise HTTPException(status_code=429, detail=str(erro))
         raise
     return [{**r, "id": int(r["id"]), "escore": float(r["escore"])} for r in recomendacoes]
 
 
-# Registrado por último para não encobrir as rotas /api.
 app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")
