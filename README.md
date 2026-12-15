@@ -9,7 +9,7 @@ Este repositório é o trabalho de DevOps da disciplina: o foco está em version
 | Nome | GitHub | Atuação |
 |---|---|---|
 | Luís Eduardo Santos Trindade | [@LuisEduardoTrSa](https://github.com/LuisEduardoTrSa) | Desenvolvimento, commits e abertura dos pull requests |
-| João Pedro Ferreira de Araújo | [PENDENTE: usuário do GitHub do João] | Revisão e merge dos pull requests |
+| João Pedro Ferreira de Araújo | — | Revisão e merge dos pull requests |
 
 ## Tecnologias
 
