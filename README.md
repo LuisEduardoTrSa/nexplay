@@ -52,6 +52,17 @@ Tags publicadas em `ghcr.io/luiseduardotrsa/nexplay`:
 - `sha-<7 dígitos do commit>` em todo push na `main` e em toda tag.
 - `<versão>` e `latest` quando a tag do Git é `v<versão>` (por exemplo, `v1.0.0` publica `1.0.0`).
 
+## Implantação, atualização e rollback
+
+A implantação usa a imagem publicada no GHCR, escolhida por `IMAGE_TAG`, sem build local:
+
+```bash
+IMAGE_TAG=1.1.0 docker compose up -d --no-build --wait
+curl http://localhost:8000/health
+```
+
+O rollback é o mesmo comando com a tag anterior. O passo a passo testado, com os resultados e o impacto de mudanças no banco, está em `docs/IMPLANTACAO.md`.
+
 ## Variáveis de ambiente
 
 Todas são opcionais; o modelo está em `.env.example`.
