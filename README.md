@@ -16,12 +16,30 @@ uvicorn api:app --app-dir backend --port 8000
 - Tela: http://localhost:8000
 - Documentação interativa da API (Swagger): http://localhost:8000/docs
 
-O banco `database/sistema.db` é criado na primeira execução a partir de `database/schema.sql`.
+O banco é criado na primeira execução a partir de `database/schema.sql`.
+
+## Variáveis de ambiente
+
+Todas são opcionais; o modelo está em `.env.example`.
+
+| Variável | Padrão | Descrição |
+|---|---|---|
+| `DATABASE_PATH` | `database/sistema.db` | Caminho do arquivo SQLite |
+| `LOG_LEVEL` | `INFO` | Nível mínimo dos logs |
+| `APP_VERSION` | `dev` | Versão informada no `/health` e nos logs |
+
+## Saúde e logs
+
+- `GET /health` devolve `200` com `"status": "ok"` quando o banco responde, e `503` quando não responde.
+- Os logs saem no terminal, uma linha JSON por evento: inicialização, cada requisição (método, caminho, status e duração) e erros.
+- Exemplos de requisição prontos em `requisicoes.http`.
+- Roteiro de simulação de falha em `docs/SIMULACAO_FALHA.md`.
 
 ## Endpoints
 
 | Método | Caminho | Descrição |
 |---|---|---|
+| GET | `/health` | Estado da aplicação e do banco |
 | GET | `/api/jogos?genero=` | Lista o catálogo, com filtro opcional por gênero |
 | GET | `/api/usuarios` | Lista os usuários |
 | GET | `/api/usuarios/{id}/avaliacoes` | Histórico de avaliações do usuário |

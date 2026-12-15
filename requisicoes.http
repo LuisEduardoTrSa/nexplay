@@ -1,0 +1,40 @@
+@base = http://localhost:8000
+
+### Saúde da aplicação e do banco
+GET {{base}}/health
+
+### Catálogo completo
+GET {{base}}/api/jogos
+
+### Catálogo filtrado por gênero
+GET {{base}}/api/jogos?genero=RPG
+
+### Usuários
+GET {{base}}/api/usuarios
+
+### Histórico de avaliações do usuário 1
+GET {{base}}/api/usuarios/1/avaliacoes
+
+### Avaliar um jogo
+POST {{base}}/api/usuarios/1/avaliacoes
+Content-Type: application/json
+
+{"jogo_id": 14, "nota": 4.5}
+
+### Remover a avaliação
+DELETE {{base}}/api/usuarios/1/avaliacoes/14
+
+### Recomendações do usuário 1
+GET {{base}}/api/usuarios/1/recomendacoes?limite=5
+
+### Recomendações filtradas por gênero
+GET {{base}}/api/usuarios/1/recomendacoes?limite=3&genero=RPG
+
+### Erro: usuário inexistente (404)
+GET {{base}}/api/usuarios/999/recomendacoes
+
+### Erro: nota fora do intervalo (422)
+POST {{base}}/api/usuarios/1/avaliacoes
+Content-Type: application/json
+
+{"jogo_id": 1, "nota": 9}
