@@ -9,6 +9,9 @@ GET {{base}}/api/jogos
 ### Catálogo filtrado por gênero
 GET {{base}}/api/jogos?genero=RPG
 
+### Gêneros do catálogo
+GET {{base}}/api/generos
+
 ### Usuários
 GET {{base}}/api/usuarios
 

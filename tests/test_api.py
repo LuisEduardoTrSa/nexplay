@@ -64,6 +64,13 @@ def test_filtra_o_catalogo_por_genero(cliente):
     assert {jogo["genero"] for jogo in jogos} == {"Narrativo"}
 
 
+def test_lista_os_generos_do_catalogo(cliente):
+    resposta = cliente.get("/api/generos")
+
+    assert resposta.status_code == 200
+    assert resposta.json() == ["Ação", "Hero Shooter", "Narrativo", "RPG"]
+
+
 def test_lista_usuarios_sem_expor_email(cliente):
     assert cliente.get("/api/usuarios").json() == [
         {"id": 1, "nome": "João Silva"},

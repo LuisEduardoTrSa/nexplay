@@ -78,6 +78,7 @@ Todas são opcionais; o modelo está em `.env.example`.
 |---|---|---|
 | GET | `/health` | Estado da aplicação e do banco |
 | GET | `/api/jogos?genero=` | Lista o catálogo, com filtro opcional por gênero |
+| GET | `/api/generos` | Lista os gêneros do catálogo |
 | GET | `/api/usuarios` | Lista os usuários |
 | GET | `/api/usuarios/{id}/avaliacoes` | Histórico de avaliações do usuário |
 | POST | `/api/usuarios/{id}/avaliacoes` | Avalia um jogo (`{"jogo_id": 14, "nota": 4.5}`) |

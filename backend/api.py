@@ -106,6 +106,13 @@ def listar_jogos(genero: str | None = None):
     ]
 
 
+@app.get("/api/generos")
+def listar_generos():
+    with conexao() as conn:
+        linhas = conn.execute("SELECT DISTINCT genero FROM jogos ORDER BY genero").fetchall()
+    return [l[0] for l in linhas]
+
+
 @app.get("/api/usuarios")
 def listar_usuarios():
     with conexao() as conn:
