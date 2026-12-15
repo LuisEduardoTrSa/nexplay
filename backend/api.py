@@ -1,16 +1,46 @@
+import logging
+import os
+import time
 from contextlib import contextmanager
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+import config
+from logs import configurar_logs
 from recommendation_engine import RecomendaJogosEngine
 
 FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
 
-app = FastAPI(title="NexPlay API", version="1.0.0")
-engine = RecomendaJogosEngine()
+logger = configurar_logs(config.LOG_LEVEL)
+app = FastAPI(title="NexPlay API", version=config.APP_VERSION)
+engine = RecomendaJogosEngine(db_filename=config.DATABASE_PATH)
+logger.info(
+    "API iniciada",
+    extra={"dados": {"evento": "inicializacao", "versao": config.APP_VERSION, "banco": os.path.normpath(engine.db_path)}},
+)
+
+
+@app.middleware("http")
+async def registrar_requisicao(request: Request, call_next):
+    inicio = time.perf_counter()
+    dados = {"evento": "requisicao", "metodo": request.method, "caminho": request.url.path}
+    try:
+        resposta = await call_next(request)
+    except Exception:
+        dados.update(status=500, duracao_ms=round((time.perf_counter() - inicio) * 1000, 1))
+        logger.exception("Erro não tratado", extra={"dados": dados})
+        return JSONResponse(status_code=500, content={"detail": "Erro interno."})
+    dados.update(status=resposta.status_code, duracao_ms=round((time.perf_counter() - inicio) * 1000, 1))
+    logger.log(
+        logging.ERROR if resposta.status_code >= 500 else logging.INFO,
+        "Requisição atendida",
+        extra={"dados": dados},
+    )
+    return resposta
 
 
 class NovaAvaliacao(BaseModel):
@@ -37,6 +67,23 @@ def buscar_titulo(conn, jogo_id):
     if linha is None:
         raise HTTPException(status_code=404, detail="Jogo não encontrado.")
     return linha[0]
+
+
+@app.get("/health")
+def health():
+    try:
+        with conexao() as conn:
+            jogos = conn.execute("SELECT COUNT(*) FROM jogos").fetchone()[0]
+    except Exception as erro:
+        logger.error(
+            "Verificação de saúde falhou",
+            extra={"dados": {"evento": "health_falhou", "causa": str(erro)}},
+        )
+        return JSONResponse(
+            status_code=503,
+            content={"status": "erro", "banco": "indisponivel", "versao": config.APP_VERSION},
+        )
+    return {"status": "ok", "banco": "ok", "jogos": jogos, "versao": config.APP_VERSION}
 
 
 @app.get("/api/jogos")
