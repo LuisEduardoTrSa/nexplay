@@ -1,288 +1,176 @@
-const catalogoJogos = [
-    { id: 1, title: 'Sekiro: Shadows Die Twice', genre: 'Ação', tags: 'Soulslike, Ninja, Stealth', dificuldade: true, multiplayer: false, narrativa: false },
-    { id: 2, title: 'Resident Evil', genre: 'Ação', tags: 'Horror, Zumbis, Puzzle', dificuldade: false, multiplayer: false, narrativa: false },
-    { id: 3, title: 'Project Zomboid', genre: 'RPG', tags: 'Sobrevivência, Isométrico, Sandbox', dificuldade: true, multiplayer: true, narrativa: false },
-    { id: 4, title: 'Counter-Strike 2', genre: 'Hero Shooter', tags: 'Tiro, Competitivo, FPS', dificuldade: false, multiplayer: true, narrativa: false },
-    { id: 5, title: 'Warframe', genre: 'Ação', tags: 'Looter Shooter, Ficção Científica, Co-op', dificuldade: false, multiplayer: true, narrativa: false },
-    { id: 6, title: 'Lies of P', genre: 'RPG', tags: 'Soulslike, Steampunk, História', dificuldade: true, multiplayer: false, narrativa: false },
-    { id: 7, title: 'Hollow Knight', genre: 'Ação', tags: 'Metroidvania, Indie, Plataforma', dificuldade: true, multiplayer: false, narrativa: false },
-    { id: 8, title: 'Marvel Rivals', genre: 'Hero Shooter', tags: 'Tiro, Competitivo, Heróis', dificuldade: false, multiplayer: true, narrativa: true },
-    { id: 9, title: 'The Walking Dead', genre: 'Narrativo', tags: 'Escolhas, Zumbis, QTE, História', dificuldade: false, multiplayer: false, narrativa: true },
-    { id: 10, title: "JoJo's Bizarre Adventure", genre: 'Ação', tags: 'Luta, Anime, Competitivo', dificuldade: false, multiplayer: true, narrativa: true },
-    { id: 11, title: 'Elden Ring', genre: 'RPG', tags: 'Soulslike, Mundo Aberto, Fantasia', dificuldade: true, multiplayer: false, narrativa: false },
-    { id: 12, title: 'Detroit: Become Human', genre: 'Narrativo', tags: 'QTE, Ficção Científica, Escolhas', dificuldade: false, multiplayer: false, narrativa: false },
-    { id: 13, title: 'The Witcher 3: Wild Hunt', genre: 'RPG', tags: 'Mundo Aberto, Fantasia, História', dificuldade: false, multiplayer: false, narrativa: true },
-    { id: 14, title: 'Bloodborne', genre: 'Ação', tags: 'Soulslike, Horror, Dificuldade Elevada', dificuldade: true, multiplayer: false, narrativa: false },
-    { id: 15, title: 'Overwatch 2', genre: 'Hero Shooter', tags: 'Tiro, Competitivo, Heróis', dificuldade: false, multiplayer: true, narrativa: false },
-    { id: 16, title: 'Valorant', genre: 'Hero Shooter', tags: 'Tiro, Tático, Competitivo', dificuldade: false, multiplayer: true, narrativa: false },
-    { id: 17, title: 'The Last of Us Part I', genre: 'Narrativo', tags: 'História, Zumbis, Ação, Adaptação', dificuldade: false, multiplayer: false, narrativa: true },
-    { id: 18, title: 'God of War Ragnarök', genre: 'Ação', tags: 'Fantasia, História, Hack and Slash', dificuldade: false, multiplayer: false, narrativa: false },
-    { id: 19, title: 'Dark Souls III', genre: 'RPG', tags: 'Soulslike, Dificuldade Elevada, Fantasia', dificuldade: true, multiplayer: false, narrativa: false },
-    { id: 20, title: 'Cyberpunk 2077', genre: 'RPG', tags: 'Mundo Aberto, Ficção Científica, Ação', dificuldade: false, multiplayer: false, narrativa: false },
-    { id: 21, title: 'Apex Legends', genre: 'Hero Shooter', tags: 'Looter Shooter, Competitivo, Tiro', dificuldade: false, multiplayer: true, narrativa: false },
-    { id: 22, title: 'Until Dawn', genre: 'Narrativo', tags: 'Horror, Escolhas, QTE, História', dificuldade: false, multiplayer: false, narrativa: false },
-    { id: 23, title: 'Red Dead Redemption 2', genre: 'Narrativo', tags: 'Mundo Aberto, História, Ação', dificuldade: false, multiplayer: false, narrativa: true },
-    { id: 24, title: 'Ghost of Tsushima', genre: 'Ação', tags: 'Mundo Aberto, Samurai, História', dificuldade: false, multiplayer: false, narrativa: false },
-    { id: 25, title: 'Hades', genre: 'Ação', tags: 'Roguelike, Indie, Mitologia', dificuldade: true, multiplayer: false, narrativa: false },
-    { id: 26, title: 'Mass Effect Legendary Edition', genre: 'RPG', tags: 'Ficção Científica, Narrativo, Escolhas', dificuldade: false, multiplayer: false, narrativa: true },
-    { id: 27, title: 'Destiny 2', genre: 'Hero Shooter', tags: 'Looter Shooter, Ficção Científica, Co-op', dificuldade: false, multiplayer: true, narrativa: false },
-    { id: 28, title: 'The Elder Scrolls V: Skyrim', genre: 'RPG', tags: 'Mundo Aberto, Fantasia', dificuldade: false, multiplayer: false, narrativa: false },
-    { id: 29, title: 'Doom Eternal', genre: 'Ação', tags: 'Tiro, FPS, Demônios', dificuldade: true, multiplayer: false, narrativa: false },
-    { id: 30, title: 'Persona 5 Royal', genre: 'RPG', tags: 'Anime, Narrativo, JRPG', dificuldade: false, multiplayer: false, narrativa: true },
-    { id: 31, title: 'Star Wars Jedi: Survivor', genre: 'Ação', tags: 'Soulslike, Ficção Científica, Adaptação', dificuldade: true, multiplayer: false, narrativa: true },
-    { id: 32, title: "Baldur's Gate 3", genre: 'RPG', tags: 'Fantasia, História, Escolhas, Co-op', dificuldade: false, multiplayer: true, narrativa: true }
-];
+const $ = id => document.getElementById(id);
+const esc = texto => String(texto).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 
-const mockUsers = {
-    1: { name: 'João Silva', history: [{gameId: 1, title: 'Sekiro: Shadows Die Twice', rating: 5}, {gameId: 6, title: 'Lies of P', rating: 4.5}], perfil: 'soulslike' },
-    2: { name: 'Maria Oliveira', history: [{gameId: 4, title: 'Counter-Strike 2', rating: 5}, {gameId: 5, title: 'Warframe', rating: 4.0}], perfil: 'multiplayer' },
-    3: { name: 'Carlos Souza', history: [{gameId: 9, title: 'The Walking Dead', rating: 5}, {gameId: 10, title: "JoJo's Bizarre Adventure", rating: 4.0}], perfil: 'narrativo' }
-};
+const recomendacoesPorUsuario = {};
+const desejosPorUsuario = {};
+let jogos = [];
+let usuario = 1;
+let filtro = 'Todos';
 
-const jogosJogados = {
-    1: [1, 6],
-    2: [4, 5],
-    3: [9, 10]
-};
-
-let currentUser = 1;
-let currentFilter = 'Todos';
-let updateLimits = { 1: 10, 2: 10, 3: 10 };
-let userWishlist = { 1: [], 2: [], 3: [] };
-let currentRecommendations = { 1: [], 2: [], 3: [] };
-
-function gerarRecomendacoes(userId) {
-    const user = mockUsers[userId];
-    const jogados = jogosJogados[userId];
-
-    let candidatos = catalogoJogos.filter(j => !jogados.includes(j.id));
-
-    candidatos = candidatos.map(jogo => {
-        let score = Math.random() * 40 + 30;
-
-        if (user.perfil === 'multiplayer' && (jogo.multiplayer || jogo.genre === 'Hero Shooter')) {
-            score *= 1.3;
-        }
-
-        if (user.perfil === 'soulslike' && (jogo.dificuldade || jogo.tags.includes('Soulslike'))) {
-            score *= 1.25;
-        }
-
-        if (user.perfil === 'narrativo' && (jogo.narrativa || jogo.tags.includes('QTE') || jogo.tags.includes('História') || jogo.genre === 'Narrativo')) {
-            score *= 1.25;
-        }
-
-        score += (Math.random() - 0.5) * 15;
-        score = Math.min(99, Math.max(10, Math.round(score)));
-
-        return { id: jogo.id, title: jogo.title, genre: jogo.genre, tags: jogo.tags, score };
-    });
-
-    candidatos.sort((a, b) => b.score - a.score);
-    return candidatos.slice(0, 5);
+async function api(caminho, opcoes) {
+    const resposta = await fetch(`/api${caminho}`, opcoes);
+    if (!resposta.ok) {
+        const erro = await resposta.json().catch(() => ({}));
+        throw new Error(typeof erro.detail === 'string' ? erro.detail : 'Erro ao acessar a API.');
+    }
+    return resposta.status === 204 ? null : resposta.json();
 }
 
-const userSelect = document.getElementById('userSelect');
-const historyList = document.getElementById('historyList');
-const recommendationsGrid = document.getElementById('recommendationsGrid');
-const filterBtns = document.querySelectorAll('.filter-btn');
-const generateRecBtn = document.getElementById('generateRecBtn');
-const updateCounter = document.getElementById('updateCounter');
-const historyForm = document.getElementById('historyForm');
+const opcoes = (itens, rotulo) =>
+    itens.map(item => `<option value="${item.id}">${esc(item[rotulo])}</option>`).join('');
 
-const navHome = document.getElementById('navHome');
-const navWishlist = document.getElementById('navWishlist');
-const mainView = document.getElementById('mainView');
-const wishlistView = document.getElementById('wishlistView');
-const wishlistGrid = document.getElementById('wishlistGrid');
-const wishlistCount = document.getElementById('wishlistCount');
+const aviso = (titulo, texto) => `
+    <div style="grid-column: 1 / -1; text-align: center; padding: 2rem; color: var(--text-muted);">
+        <h3>${esc(titulo)}</h3>
+        <p>${esc(texto)}</p>
+    </div>`;
 
-function init() {
-    for (let uid of [1, 2, 3]) {
-        currentRecommendations[uid] = gerarRecomendacoes(uid);
-    }
-    renderHistory();
-    renderRecommendations();
-    renderWishlist();
+const cartao = (jogo, extras) => `
+    <div class="game-card">
+        <div class="game-title">${esc(jogo.titulo)}</div>
+        <div class="game-genre">${esc(jogo.genero)}</div>
+        ${extras}
+    </div>`;
+
+const tags = jogo =>
+    `<div style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.5rem;">${esc(jogo.tags)}</div>`;
+
+async function carregarHistorico() {
+    const avaliacoes = await api(`/usuarios/${usuario}/avaliacoes`);
+    $('historyList').innerHTML = avaliacoes.length === 0
+        ? aviso('Histórico vazio', 'Nenhum jogo avaliado.')
+        : avaliacoes.map(a => `
+            <div class="history-item">
+                <strong>${esc(a.titulo)}</strong>
+                <span>
+                    <span style="color: var(--success); font-weight: bold;">⭐ ${a.nota.toFixed(1)}</span>
+                    <button class="action-btn" data-remover="${a.jogo_id}" title="Remover avaliação">🗑️</button>
+                </span>
+            </div>`).join('');
 }
 
-function renderHistory() {
-    const history = mockUsers[currentUser].history;
-    
-    if (history.length === 0) {
-        historyList.innerHTML = `<p style="text-align: center; color: var(--text-muted); margin-top: 1rem;">Nenhum jogo avaliado.</p>`;
-        return;
+async function carregarRecomendacoes(atualizar = false) {
+    if (atualizar || !recomendacoesPorUsuario[usuario]) {
+        try {
+            recomendacoesPorUsuario[usuario] = await api(`/usuarios/${usuario}/recomendacoes`);
+        } catch (erro) {
+            $('recommendationsGrid').innerHTML = aviso('Não foi possível atualizar', erro.message);
+            return;
+        }
     }
-
-    historyList.innerHTML = history.map(item => `
-        <div class="history-item" style="display: flex; align-items: center; justify-content: space-between;">
-            <div style="flex: 1;">
-                <strong>${item.title}</strong>
-            </div>
-            <div style="display: flex; align-items: center; gap: 1rem;">
-                <div style="color: var(--success); font-weight: bold;">⭐ ${item.rating.toFixed(1)}</div>
-                <button onclick="removeHistoryItem(${item.gameId})" style="background: transparent; border: none; font-size: 1.2rem; cursor: pointer; color: #f87171; transition: transform 0.2s;" title="Remover avaliação">🗑️</button>
-            </div>
-        </div>
-    `).join('');
+    mostrarRecomendacoes();
 }
 
-function renderRecommendations() {
-    const recs = currentRecommendations[currentUser];
-    const filteredRecs = currentFilter === 'Todos' ? recs : recs.filter(r => r.genre === currentFilter);
+function mostrarRecomendacoes() {
+    const lista = (recomendacoesPorUsuario[usuario] || [])
+        .filter(jogo => filtro === 'Todos' || jogo.genero === filtro);
 
-    if (filteredRecs.length === 0) {
-        recommendationsGrid.innerHTML = `
-            <div style="grid-column: 1 / -1; text-align: center; padding: 2rem; background: rgba(0,0,0,0.2); border-radius: 16px; border: 1px dashed var(--glass-border);">
-                <h3 style="color: var(--text-muted); margin-bottom: 0.5rem;">Lista vazia</h3>
-                <p style="margin: 0;">Não há recomendações disponíveis para os critérios atuais.</p>
-            </div>
-        `;
-        return;
-    }
-
-    recommendationsGrid.innerHTML = filteredRecs.map(game => `
-        <div class="game-card">
-            <div class="game-title">${game.title}</div>
-            <div class="game-genre">${game.genre}</div>
-            <div class="game-score">Score IA: ${game.score}%</div>
-            <div style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.5rem;">${game.tags}</div>
+    $('recommendationsGrid').innerHTML = lista.length === 0
+        ? aviso('Lista vazia', 'Não há recomendações disponíveis para os critérios atuais.')
+        : lista.map(jogo => cartao(jogo, `
+            <div class="game-score">Score IA: ${Math.min(99, Math.round(jogo.escore * 100))}%</div>
+            ${tags(jogo)}
             <div class="card-actions">
-                <button class="action-btn btn-interest" onclick="alert('Marcado como Tenho Interesse!')">Interesse</button>
-                <button class="action-btn btn-wishlist" onclick="addToWishlist(${game.id})">+ Desejos</button>
-            </div>
-        </div>
-    `).join('');
+                <button class="action-btn btn-wishlist" data-desejar="${jogo.id}">+ Desejos</button>
+            </div>`)).join('');
 }
 
-function renderWishlist() {
-    const wishlist = userWishlist[currentUser];
-    wishlistCount.innerText = wishlist.length;
-
-    if (wishlist.length === 0) {
-        wishlistGrid.innerHTML = `
-            <div style="grid-column: 1 / -1; text-align: center; padding: 2rem; background: rgba(0,0,0,0.2); border-radius: 16px; border: 1px dashed var(--glass-border);">
-                <h3 style="color: var(--text-muted); margin-bottom: 0.5rem;">Lista vazia</h3>
-                <p style="margin: 0;">Sua lista de desejos está vazia.</p>
-            </div>
-        `;
-        return;
-    }
-
-    wishlistGrid.innerHTML = wishlist.map(game => `
-        <div class="game-card">
-            <div class="game-title">${game.title}</div>
-            <div class="game-genre">${game.genre}</div>
-            <div style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.5rem;">${game.tags}</div>
+function mostrarDesejos() {
+    const lista = desejosPorUsuario[usuario] || [];
+    $('wishlistCount').innerText = lista.length;
+    $('wishlistGrid').innerHTML = lista.length === 0
+        ? aviso('Lista vazia', 'Sua lista de desejos está vazia.')
+        : lista.map(jogo => cartao(jogo, `
+            ${tags(jogo)}
             <div class="card-actions">
-                <button class="action-btn" style="background: rgba(239, 68, 68, 0.2); color: #f87171;" onclick="removeFromWishlist(${game.id})">Remover</button>
-            </div>
-        </div>
-    `).join('');
+                <button class="action-btn" data-esquecer="${jogo.id}">Remover</button>
+            </div>`)).join('');
 }
 
-navHome.addEventListener('click', () => {
-    navHome.classList.add('active');
-    navWishlist.classList.remove('active');
-    mainView.style.display = 'grid';
-    wishlistView.style.display = 'none';
+function carregarTela(atualizar = false) {
+    mostrarDesejos();
+    return Promise.all([carregarHistorico(), carregarRecomendacoes(atualizar)]);
+}
+
+function alternarTela(mostrarLista) {
+    $('navHome').classList.toggle('active', !mostrarLista);
+    $('navWishlist').classList.toggle('active', mostrarLista);
+    $('mainView').style.display = mostrarLista ? 'none' : 'grid';
+    $('wishlistView').style.display = mostrarLista ? 'grid' : 'none';
+}
+
+$('navHome').addEventListener('click', () => alternarTela(false));
+$('navWishlist').addEventListener('click', () => alternarTela(true));
+
+$('userSelect').addEventListener('change', evento => {
+    usuario = Number(evento.target.value);
+    carregarTela();
 });
 
-navWishlist.addEventListener('click', () => {
-    navWishlist.classList.add('active');
-    navHome.classList.remove('active');
-    mainView.style.display = 'none';
-    wishlistView.style.display = 'grid';
-});
-
-window.addToWishlist = function(gameId) {
-    const game = catalogoJogos.find(j => j.id === gameId);
-    if (!userWishlist[currentUser].find(g => g.id === gameId)) {
-        userWishlist[currentUser].push(game);
-        renderWishlist();
-        alert(`"${game.title}" adicionado à Lista de Desejos!`);
-    } else {
-        alert('Este jogo já está na sua lista.');
-    }
-};
-
-window.removeFromWishlist = function(gameId) {
-    userWishlist[currentUser] = userWishlist[currentUser].filter(g => g.id !== gameId);
-    renderWishlist();
-};
-
-window.removeHistoryItem = function(gameId) {
-    if (confirm("Tem certeza que deseja remover este jogo do seu histórico? Isso mudará suas recomendações.")) {
-        mockUsers[currentUser].history = mockUsers[currentUser].history.filter(h => h.gameId !== gameId);
-        jogosJogados[currentUser] = jogosJogados[currentUser].filter(id => id !== gameId);
-        currentRecommendations[currentUser] = gerarRecomendacoes(currentUser);
-        renderHistory();
-        renderRecommendations();
-    }
-};
-
-userSelect.addEventListener('change', (e) => {
-    currentUser = parseInt(e.target.value);
-    updateCounter.innerText = `${updateLimits[currentUser]} updates restantes`;
-    renderHistory();
-    renderRecommendations();
-    renderWishlist();
-});
-
-filterBtns.forEach(btn => {
-    btn.addEventListener('click', (e) => {
-        filterBtns.forEach(b => b.classList.remove('active'));
-        e.target.classList.add('active');
-        currentFilter = e.target.dataset.genre;
-        renderRecommendations();
+document.querySelectorAll('.filter-btn').forEach(botao => {
+    botao.addEventListener('click', () => {
+        document.querySelector('.filter-btn.active').classList.remove('active');
+        botao.classList.add('active');
+        filtro = botao.dataset.genre;
+        mostrarRecomendacoes();
     });
 });
 
-generateRecBtn.addEventListener('click', () => {
-    if (updateLimits[currentUser] > 0) {
-        updateLimits[currentUser]--;
-        updateCounter.innerText = `${updateLimits[currentUser]} updates restantes`;
+$('generateRecBtn').addEventListener('click', async evento => {
+    evento.target.disabled = true;
+    await carregarRecomendacoes(true);
+    evento.target.disabled = false;
+});
 
-        generateRecBtn.innerText = 'Processando IA...';
-        generateRecBtn.disabled = true;
-        recommendationsGrid.innerHTML = `
-            <div style="grid-column: 1 / -1; text-align: center; padding: 3rem;">
-                <div style="font-size: 2rem; display: inline-block;">⚙️</div>
-                <p style="margin-top: 1rem;">Recalculando recomendações com base no seu perfil...</p>
-            </div>
-        `;
-
-        setTimeout(() => {
-            currentRecommendations[currentUser] = gerarRecomendacoes(currentUser);
-            renderRecommendations();
-            generateRecBtn.innerText = 'Gerar Novas';
-            generateRecBtn.disabled = false;
-        }, 1200);
-    } else {
-        alert('Limite de atualizações por hora atingido! (RN4)');
+$('historyForm').addEventListener('submit', async evento => {
+    evento.preventDefault();
+    try {
+        await api(`/usuarios/${usuario}/avaliacoes`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                jogo_id: Number($('gameSelect').value),
+                nota: Number($('ratingInput').value),
+            }),
+        });
+        $('ratingInput').value = '';
+        await carregarTela(true);
+    } catch (erro) {
+        alert(erro.message);
     }
 });
 
-historyForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const select = document.getElementById('gameSelect');
-    const gameId = parseInt(select.value);
-    const title = select.options[select.selectedIndex].text;
-    const rating = parseFloat(document.getElementById('ratingInput').value);
-
-    mockUsers[currentUser].history.push({ gameId, title, rating });
-
-    if (!jogosJogados[currentUser].includes(gameId)) {
-        jogosJogados[currentUser].push(gameId);
-    }
-
-    currentRecommendations[currentUser] = gerarRecomendacoes(currentUser);
-
-    renderHistory();
-    renderRecommendations();
-
-    document.getElementById('ratingInput').value = '';
-    alert('Jogo avaliado com sucesso! Suas recomendações foram atualizadas.');
+$('historyList').addEventListener('click', async evento => {
+    const jogoId = evento.target.dataset.remover;
+    if (!jogoId || !confirm('Remover este jogo do seu histórico? Isso mudará suas recomendações.')) return;
+    await api(`/usuarios/${usuario}/avaliacoes/${jogoId}`, { method: 'DELETE' });
+    await carregarTela(true);
 });
 
-init();
+$('recommendationsGrid').addEventListener('click', evento => {
+    const jogo = jogos.find(j => j.id === Number(evento.target.dataset.desejar));
+    if (!jogo) return;
+    const lista = desejosPorUsuario[usuario] ||= [];
+    if (!lista.includes(jogo)) lista.push(jogo);
+    mostrarDesejos();
+});
+
+$('wishlistGrid').addEventListener('click', evento => {
+    const jogoId = Number(evento.target.dataset.esquecer);
+    if (!jogoId) return;
+    desejosPorUsuario[usuario] = desejosPorUsuario[usuario].filter(j => j.id !== jogoId);
+    mostrarDesejos();
+});
+
+async function iniciar() {
+    const [usuarios, catalogo] = await Promise.all([api('/usuarios'), api('/jogos')]);
+    jogos = catalogo;
+    $('userSelect').innerHTML = opcoes(usuarios, 'nome');
+    $('gameSelect').innerHTML = opcoes(jogos, 'titulo');
+    usuario = usuarios[0].id;
+    await carregarTela();
+}
+
+iniciar().catch(erro => {
+    $('recommendationsGrid').innerHTML = aviso('API indisponível', erro.message);
+});

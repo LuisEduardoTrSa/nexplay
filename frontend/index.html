@@ -17,11 +17,7 @@
             <button class="nav-btn" id="navWishlist">Lista de Desejos (<span id="wishlistCount">0</span>)</button>
         </div>
         <div class="user-profile">
-            <select id="userSelect">
-                <option value="1">João Silva (Fã de Soulslike)</option>
-                <option value="2">Maria Oliveira (Fã de Shooters)</option>
-                <option value="3">Carlos Souza (Fã de Narrativa)</option>
-            </select>
+            <select id="userSelect"></select>
             <div class="avatar"></div>
         </div>
     </nav>
@@ -32,34 +28,7 @@
             <p>Avalie os jogos que você já jogou para melhorarmos suas recomendações.</p>
             
             <form id="historyForm" class="history-form">
-                <select id="gameSelect">
-                    <option value="1">Sekiro: Shadows Die Twice</option>
-                    <option value="2">Resident Evil</option>
-                    <option value="3">Project Zomboid</option>
-                    <option value="4">Counter-Strike 2</option>
-                    <option value="5">Warframe</option>
-                    <option value="6">Lies of P</option>
-                    <option value="13">The Witcher 3: Wild Hunt</option>
-                    <option value="14">Bloodborne</option>
-                    <option value="15">Overwatch 2</option>
-                    <option value="16">Valorant</option>
-                    <option value="17">The Last of Us Part I</option>
-                    <option value="18">God of War Ragnarök</option>
-                    <option value="19">Dark Souls III</option>
-                    <option value="20">Cyberpunk 2077</option>
-                    <option value="21">Apex Legends</option>
-                    <option value="22">Until Dawn</option>
-                    <option value="23">Red Dead Redemption 2</option>
-                    <option value="24">Ghost of Tsushima</option>
-                    <option value="25">Hades</option>
-                    <option value="26">Mass Effect Legendary Edition</option>
-                    <option value="27">Destiny 2</option>
-                    <option value="28">The Elder Scrolls V: Skyrim</option>
-                    <option value="29">Doom Eternal</option>
-                    <option value="30">Persona 5 Royal</option>
-                    <option value="31">Star Wars Jedi: Survivor</option>
-                    <option value="32">Baldur's Gate 3</option>
-                </select>
+                <select id="gameSelect"></select>
                 <input type="number" id="ratingInput" min="0" max="5" step="0.5" placeholder="Nota (0-5)" required>
                 <button type="submit" class="btn primary-btn">Avaliar Jogo</button>
             </form>
@@ -70,7 +39,7 @@
 
         <section class="panel recommendations-panel glass-panel">
             <div class="rec-header">
-                <h2>Recomendações da IA <span class="badge" id="updateCounter">10 updates restantes</span></h2>
+                <h2>Recomendações da IA <span class="badge">até 10 por hora</span></h2>
                 <button class="btn secondary-btn" id="generateRecBtn">Gerar Novas</button>
             </div>
 
