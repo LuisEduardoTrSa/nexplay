@@ -71,7 +71,7 @@ Novo commit no mesmo pull request, restaurando o valor:
 ```
 
 - Commit da correção: `db8e99f`
-- Execução com sucesso: [PENDENTE: link da execução após a correção]
+- Execução com sucesso: https://github.com/LuisEduardoTrSa/nexplay/actions/runs/49666699335
 
 Localmente, depois da correção: `48 passed`.
 
