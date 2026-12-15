@@ -33,6 +33,25 @@ curl http://localhost:8000/health
 - `IMAGE_NAME`, `IMAGE_TAG` e `PORT` escolhem a imagem, a versão e a porta. Copie `.env.example` para `.env` para alterá-los.
 - Para apagar tudo, inclusive os dados: `docker compose down -v`.
 
+## Pipeline de CI/CD
+
+O workflow `.github/workflows/ci.yml` roda em todo pull request, em push na `main` e em tags `v*`.
+
+| Etapa | O que faz | Quando bloqueia |
+|---|---|---|
+| Validação | Compila o código Python e valida o `docker-compose.yml` | Erro de sintaxe |
+| Testes | Roda o `pytest` e publica o resumo na página da execução | Qualquer teste falhando |
+| Dependências | `pip-audit` sobre o `requirements.txt` | Qualquer vulnerabilidade conhecida |
+| Imagem | Constrói a imagem Docker | Falha no build |
+| Trivy | Analisa a imagem | Vulnerabilidade crítica que já tenha correção |
+| Fumaça | Sobe o container e chama o `/health` | Resposta diferente de `"status": "ok"` ou versão errada |
+| Publicação | Envia a imagem ao GHCR | Só roda em push na `main` ou em tag, se tudo acima passar |
+
+Tags publicadas em `ghcr.io/luiseduardotrsa/nexplay`:
+
+- `sha-<7 dígitos do commit>` em todo push na `main` e em toda tag.
+- `<versão>` e `latest` quando a tag do Git é `v<versão>` (por exemplo, `v1.0.0` publica `1.0.0`).
+
 ## Variáveis de ambiente
 
 Todas são opcionais; o modelo está em `.env.example`.

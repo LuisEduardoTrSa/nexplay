@@ -3,10 +3,13 @@ FROM python:3.14.7-slim AS dependencias
 ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 RUN python -m venv /opt/venv
 COPY requirements.txt .
-RUN /opt/venv/bin/pip install -r requirements.txt
+RUN /opt/venv/bin/pip install -r requirements.txt \
+    && /opt/venv/bin/python -m pip uninstall -y pip
 
 
 FROM python:3.14.7-slim
+
+LABEL org.opencontainers.image.source="https://github.com/LuisEduardoTrSa/nexplay"
 
 ARG APP_VERSION=dev
 ENV APP_VERSION=${APP_VERSION} \
@@ -16,7 +19,8 @@ ENV APP_VERSION=${APP_VERSION} \
     PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1
 
-RUN useradd --system --uid 10001 --no-create-home nexplay \
+RUN python -m pip uninstall -y pip \
+    && useradd --system --uid 10001 --no-create-home nexplay \
     && mkdir /dados \
     && chown nexplay:nexplay /dados
 
