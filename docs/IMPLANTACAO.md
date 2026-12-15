@@ -23,7 +23,7 @@ A implantação nunca reconstrói a imagem. Ela baixa do GHCR exatamente a image
 A versão 1.1.0 acrescenta o endpoint `GET /api/generos`. É por ele que se percebe qual versão está no ar, além do campo `versao` do `/health`.
 
 - Execução do pipeline da `v1.0.0`: https://github.com/LuisEduardoTrSa/nexplay/actions/runs/49668190352
-- Execução do pipeline da `v1.1.0`: [PENDENTE: link da execução]
+- Execução do pipeline da `v1.1.0`: https://github.com/LuisEduardoTrSa/nexplay/actions/runs/49668843999
 
 ## Pré-requisitos
 
