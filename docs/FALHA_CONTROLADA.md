@@ -59,7 +59,7 @@ Leitura do resultado:
 
 Conclusão: o multiplicador do perfil de dificuldade foi alterado.
 
-[PENDENTE: print do log da etapa "Rodar os testes" na execução com falha, mostrando os 3 testes em `FAILED`]
+O log completo da etapa "Rodar os testes" está na página do job que falhou: https://github.com/LuisEduardoTrSa/nexplay/actions/runs/49666232675/job/152977926733
 
 ## 4. A correção
 
